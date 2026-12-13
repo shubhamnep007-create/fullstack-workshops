@@ -1,0 +1,285 @@
+/* =====================================================
+   My Learning Platform | Week 1 Workshop
+   Mobile first: base styles are for phones.
+   Media queries at the bottom add tablet (768px)
+   and desktop (1024px) layouts.
+   ===================================================== */
+
+/* ---------- 1. Variables (colours in one place) ---------- */
+:root {
+  --navy:  #1e3a8a;
+  --blue:  #2563eb;
+  --sky:   #dbeafe;
+  --amber: #fbbf24;
+  --ink:   #1f2937;
+  --muted: #4b5563;
+  --paper: #f8fafc;
+  --white: #ffffff;
+  --line:  #cbd5e1;
+}
+
+/* ---------- 2. Reset and base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ---------- 3. Images and media ---------- */
+img, video { max-width: 100%; display: block; }
+img { height: auto; }
+
+/* ---------- 4. Text ---------- */
+h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0 0 0.5em; }
+h2 {
+  font-size: 1.4rem;
+  display: inline-block;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--amber);
+}
+h3 { font-size: 1.1rem; }
+p  { margin: 0 0 1em; }
+a  { color: var(--blue); }
+
+/* ---------- 5. Header and navigation (FLEXBOX) ---------- */
+header {
+  background: var(--navy);
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;       /* phone: name on top, links below */
+  align-items: center;          /* centre on the cross axis */
+  gap: 0.5rem;
+}
+
+header > a {                    /* the site name (direct child only) */
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;              /* links drop to a new line if needed */
+  justify-content: center;      /* centre on the main axis */
+  gap: 0.25rem 1rem;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.4rem 0.2rem;
+  color: var(--sky);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover {
+  color: var(--white);
+  border-bottom-color: var(--amber);
+}
+
+/* ---------- 6. Page layout (GRID) ---------- */
+main {
+  display: grid;
+  grid-template-columns: 1fr;   /* phone: one column, sidebar below */
+  gap: 2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+section { margin-bottom: 3rem; scroll-margin-top: 1rem; }
+section > p { color: var(--muted); margin-top: 0.75rem; }
+
+/* ---------- 7. Course cards (GRID + FLEXBOX) ---------- */
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* phone: one card per row */
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.card {
+  display: flex;                /* flexbox inside each grid cell */
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+.card h3,
+.card p,
+.card ul,
+.card a { margin-left: 1rem; margin-right: 1rem; }
+
+.card p { color: var(--muted); font-size: 0.95rem; }
+
+.card ul {                      /* the details become little tags */
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.card li {
+  background: var(--sky);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.card a {
+  margin-top: auto;             /* pushes the link to the card bottom */
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+/* ---------- 8. Study materials (FLEXBOX) ---------- */
+.media-row {
+  display: flex;
+  flex-direction: column;       /* phone: stacked */
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.media-item {
+  flex: 1;
+  min-width: 0;                 /* stops flex items overflowing */
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+}
+.media-row + h3 { margin-top: 1.5rem; }   /* space above "Downloadable notes" */
+
+.media-item video { width: 100%; border-radius: 6px; background: #000; }
+.media-item audio { width: 100%; margin-bottom: 0.75rem; }
+
+figure { margin: 1rem 0 0; }
+figure img { width: 100%; border-radius: 6px; }
+figcaption {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* ---------- 9. Tutorials (GRID) ---------- */
+.tutorial-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  counter-reset: step;
+}
+.tutorial-list li {
+  counter-increment: step;
+  background: var(--white);
+  border-left: 5px solid var(--amber);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.tutorial-list li::before {
+  content: "Step " counter(step);
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.tutorial-list p { color: var(--muted); margin-bottom: 0.4rem; }
+
+/* ---------- 10. Sidebar ---------- */
+aside {
+  background: var(--sky);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  align-self: start;            /* do not stretch to full height */
+}
+aside h3 { margin-top: 1.25rem; font-size: 1rem; }
+aside ul { list-style: none; margin: 0; padding: 0; }
+aside li { padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+
+/* ---------- 11. Footer (GRID) ---------- */
+footer {
+  background: var(--navy);
+  color: var(--sky);
+  padding: 2rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr;   /* phone: stacked */
+  gap: 1.5rem;
+}
+footer h3 { color: var(--white); }
+footer a  { color: var(--amber); }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer small {
+  grid-column: 1 / -1;          /* span the full width */
+  border-top: 1px solid var(--blue);
+  padding-top: 1rem;
+}
+
+/* =====================================================
+   RESPONSIVE: add more as the screen grows
+   ===================================================== */
+
+/* ---------- Tablet: 768px and up ---------- */
+@media (min-width: 768px) {
+
+  header {
+    flex-direction: row;               /* name left, links right */
+    justify-content: space-between;
+    padding: 0.75rem 2rem;
+  }
+
+  .course-grid { grid-template-columns: repeat(2, 1fr); }
+  .card:first-child { grid-column: span 2; }   /* first card: full row */
+
+  .media-row     { flex-direction: row; align-items: flex-start; }
+  .tutorial-list { grid-template-columns: repeat(2, 1fr); }
+
+  footer {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 2rem;
+  }
+}
+
+/* ---------- Desktop: 1024px and up ---------- */
+@media (min-width: 1024px) {
+
+  main {
+    grid-template-columns: 3fr 1fr;    /* content 75%, sidebar 25% */
+    gap: 2.5rem;
+    padding: 2.5rem 2rem;
+  }
+
+  .course-grid { grid-template-columns: repeat(3, 1fr); }
+  .card:first-child { grid-column: auto; }     /* back to one column */
+
+  aside { position: sticky; top: 1rem; }       /* sidebar follows you */
+}
