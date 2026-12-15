@@ -1,3 +1,36 @@
+<?php
+require_once 'functions.php';
+
+$featuredCourses = [
+    [
+        "title"       => "HTML Foundations",
+        "description" => "Learn how to structure a page with semantic elements.",
+        "image"       => "images/course-html.svg",
+        "alt"         => "HTML course icon showing code brackets",
+        "category"    => ["Level" => "Beginner", "Length" => "4 weeks"]
+    ],
+    [
+        "title"       => "CSS Layouts",
+        "description" => "Flexbox, Grid and media queries with small examples.",
+        "image"       => "images/course-css.svg",
+        "alt"         => "CSS course icon showing curly braces",
+        "category"    => ["Level" => "Beginner", "Length" => "5 weeks"]
+    ],
+    [
+        "title"       => "PHP Basics",
+        "description" => "Run code on the server and build your first dynamic page.",
+        "image"       => "images/course-php.svg",
+        "alt"         => "PHP course icon showing the PHP opening tag",
+        "category"    => ["Level" => "Intermediate", "Length" => "6 weeks"]
+    ]
+];
+
+// ---------- Use the functions ----------
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks      = getTotalWeeks($featuredCourses);
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -29,41 +62,45 @@
   <p>Pick a course and work through it at your own pace.</p>
 
   <div class="course-grid">
-
+  <?php foreach ($featuredCourses as $course): ?>
     <article class="card">
-      <img src="images/course-html.svg" alt="HTML course icon showing code brackets">
-      <h3>HTML Foundations</h3>
-      <p>Learn how to structure a page with semantic elements.</p>
+      <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+      <h3><?= $course["title"] ?></h3>
+      <p><?= $course["description"] ?></p>
       <ul>
-        <li>Beginner</li>
-        <li>4 modules</li>
+        <li><?= $course["category"]["Level"] ?></li>
+        <li><?= formatDuration((int) $course["category"]["Length"]) ?></li>
       </ul>
       <a href="#">Start course</a>
     </article>
-
-    <article class="card">
-      <img src="images/course-css.svg" alt="CSS course icon showing curly braces">
-      <h3>CSS Layouts</h3>
-      <p>Flexbox, Grid and media queries with small examples.</p>
-      <ul>
-        <li>Beginner</li>
-        <li>5 modules</li>
-      </ul>
-      <a href="#">Start course</a>
-    </article>
-
-    <article class="card">
-      <img src="images/course-php.svg" alt="PHP course icon showing the PHP opening tag">
-      <h3>PHP Basics</h3>
-      <p>Run code on the server and build your first dynamic page.</p>
-      <ul>
-        <li>Intermediate</li>
-        <li>6 modules</li>
-      </ul>
-      <a href="#">Start course</a>
-    </article>
-
+  <?php endforeach;
+  ?>
   </div>
+
+  <h3>Beginner Courses</h3>
+  <div class="course-grid">
+  <?php foreach ($beginnerCourses as $course): ?>
+    <article class="card">
+      <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+      <h3><?= $course["title"] ?></h3>
+      <p><?= $course["description"] ?></p>
+      <ul>
+        <li><?= $course["category"]["Level"] ?></li>
+        <li><?= $course["category"]["Length"] ?></li>
+      </ul>
+      <a href="#">Start course</a>
+    </article>
+  <?php endforeach; ?>
+  </div>
+
+<h3>Courses at a glance</h3>
+<ul>
+  <?php foreach ($courseSummaries as $summary): ?>
+    <li><?= $summary ?></li>
+  <?php endforeach; ?>
+</ul>
+
+<p>Total study time: <?= formatDuration($totalWeeks) ?></p>
 </section>
 
 <section id="materials">
