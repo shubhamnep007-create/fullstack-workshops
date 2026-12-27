@@ -283,3 +283,101 @@ footer small {
 
   aside { position: sticky; top: 1rem; }       /* sidebar follows you */
 }
+
+
+
+/* =====================================================
+   WEEK 4 ADDITIONS: forms, search bar, pagination
+   ===================================================== */
+
+/* Pages with no sidebar (add, edit, delete) */
+main.single { grid-template-columns: 1fr; max-width: 760px; }
+
+input, select, textarea, button { font: inherit; }
+
+/* Buttons */
+button, .btn {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--white);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .btn:hover { background: var(--blue); }
+.btn-danger { background: #b91c1c; }
+.btn-danger:hover { background: #dc2626; }
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+.search-bar input[type="search"] { flex: 1 1 180px; }
+.search-bar input,
+.search-bar select,
+.form-card input[type="text"],
+.form-card select,
+.form-card textarea {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* Form */
+.form-card {
+  display: grid;
+  gap: 0.4rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.form-card label { font-weight: 600; margin-top: 0.6rem; }
+.form-card .hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.form-card button { justify-self: start; margin-top: 1rem; }
+.current-image { max-width: 180px; border-radius: 8px; }
+
+/* Error messages */
+.errors {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 0.8rem 1rem 0.8rem 2rem;
+  margin: 1rem 0;
+}
+p.errors { padding-left: 1rem; }
+
+/* Edit and Delete links on a card */
+.card-actions { display: flex; gap: 1rem; margin: auto 1rem 1.2rem; }
+.card-actions a { margin: 0; }
+
+/* Page numbers */
+.pagination { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+.pagination a {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  text-decoration: none;
+}
+.pagination a.current {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* A card with no picture: keep the heading off the top edge */
+.card h3:first-child { margin-top: 1rem; }
+
+/* Space above the "Back to courses" link */
+.form-card + p { margin-top: 1rem; }
