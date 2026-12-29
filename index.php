@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/session_config.php';
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/connect.php';
 

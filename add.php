@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/connect.php';
 
 $errors      = [];

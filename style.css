@@ -381,3 +381,17 @@ p.errors { padding-left: 1rem; }
 
 /* Space above the "Back to courses" link */
 .form-card + p { margin-top: 1rem; }
+
+
+
+
+/* =====================================================
+   WEEK 5 ADDITIONS: login and register forms
+   ===================================================== */
+.form-card input[type="password"] {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}

@@ -20,7 +20,13 @@ $mainClass = $mainClass ?? '';
         <li><a href="index.php#courses">Courses</a></li>
         <li><a href="index.php#materials">Study Materials</a></li>
         <li><a href="index.php#tutorials">Tutorials</a></li>
-        <li><a href="add.php">Add Course</a></li>
+        <?php if (isset($_SESSION['user_id'])): ?>
+          <li><a href="add.php">Add Course</a></li>
+          <li><a href="logout.php">Logout (<?= htmlspecialchars($_SESSION['username']) ?>)</a></li>
+        <?php else: ?>
+          <li><a href="login.php">Login</a></li>
+          <li><a href="register.php">Register</a></li>
+        <?php endif; ?>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
